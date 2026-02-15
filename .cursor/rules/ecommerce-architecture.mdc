@@ -1,0 +1,18 @@
+---
+description: E-commerce project architecture and requirements
+alwaysApply: true
+---
+
+# E-commerce Project Context
+
+This is an Amazon/Flipkart-style production e-commerce system.
+
+**Tech Stack:** React + Redux Toolkit + Tailwind (frontend); Spring Boot microservices + MySQL + Redis + Spring Cloud Gateway (backend); Razorpay Sandbox (payments).
+
+**Services:** Auth, User, Product, Cart (Redis), Order, Payment, Inventory, Coupon, Admin, Notification.
+
+**Key flows:** Checkout → Lock stock → Create order (PAYMENT_PENDING) → Razorpay → Webhook → PAID → Reduce stock → Clear cart.
+
+**Concepts:** Inventory locking (DB/Redisson), Rate limiting (Gateway + Redis), Idempotency for payments.
+
+Always refer to `MASTER_PROMPT.md` for full architecture, schema, and copy-paste prompts when implementing features.

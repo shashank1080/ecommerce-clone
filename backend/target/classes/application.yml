@@ -1,0 +1,42 @@
+spring:
+  application:
+    name: ecommerce-backend
+
+  datasource:
+    url: jdbc:mysql://localhost:3306/shopmart?createDatabaseIfNotExist=true&useSSL=false&serverTimezone=UTC
+    username: root
+    password: Shashank@8684
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate.format_sql: true
+    open-in-view: false
+
+  # data:
+  #   redis:
+  #     host: localhost
+  #     port: 6379
+  #     timeout: 30000
+
+server:
+  port: 8081
+  servlet:
+    context-path: /
+
+# JWT
+jwt:
+  secret: ${JWT_SECRET:ShopMartSecretKeyForJWTTokenGenerationPleaseUseLongEnoughKeyInProduction}
+  expiration-ms: 86400000
+  refresh-expiration-ms: 604800000
+
+# Razorpay (use env in production)
+razorpay:
+  key-id: ${RAZORPAY_KEY_ID:}
+  key-secret: ${RAZORPAY_KEY_SECRET:}
+
+# CORS allowed origin (frontend)
+app:
+  cors-origins: http://localhost:5173,http://localhost:3000
